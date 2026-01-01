@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>César & Beatriz ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #141E30, #243B55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border-radius: 25px;
+    padding: 40px 30px;
+    width: 95%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(0,0,0,0.4);
+}
+
+h1 {
+    font-size: 2.2em;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    opacity: 0.9;
+    margin-bottom: 25px;
+}
+
+.photos {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.photos img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ff4d6d;
+}
+
+.counter {
+    background: rgba(0,0,0,0.35);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.counter h2 {
+    margin-bottom: 15px;
+    color: #ff4d6d;
+}
+
+.time {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.box {
+    background: rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 10px 5px;
+}
+
+.box span {
+    display: block;
+    font-size: 1.4em;
+    font-weight: bold;
+}
+
+.box small {
+    font-size: 0.75em;
+    opacity: 0.8;
+}
+
+.text-love {
+    background: rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 20px;
+    text-align: left;
+    line-height: 1.6;
+}
+
+.text-love h2 {
+    color: #ff4d6d;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.text-love p {
+    margin-bottom: 12px;
+    font-size: 0.95em;
+}
+
+footer {
+    margin-top: 20px;
+    font-size: 0.8em;
+    opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>💖 César & Beatriz 💖</h1>
+    <p class="subtitle">Desde 19 de setembro de 2025</p>
+
+    <div class="photos">
+        <!-- Substitua pelos links das fotos -->
+        <img src="https://via.placeholder.com/150" alt="César">
+        <img src="https://via.placeholder.com/150" alt="Beatriz">
+    </div>
+
+    <div class="counter">
+        <h2>⏳ Tempo juntos</h2>
+        <div class="time">
+            <div class="box"><span id="years">0</span><small>Anos</small></div>
+            <div class="box"><span id="months">0</span><small>Meses</small></div>
+            <div class="box"><span id="days">0</span><small>Dias</small></div>
+            <div class="box"><span id="hours">0</span><small>Horas</small></div>
+            <div class="box"><span id="minutes">0</span><small>Minutos</small></div>
+            <div class="box"><span id="seconds">0</span><small>Segundos</small></div>
+        </div>
+    </div>
+
+    <div class="text-love">
+        <h2>💌 Nossa História</h2>
+        <p>
+        Desde o dia <strong>19 de setembro de 2025</strong>, minha vida ganhou um novo sentido.
+        Conhecer você, Beatriz, foi como encontrar tudo aquilo que meu coração sempre procurou.
+        Seu sorriso é meu refúgio, sua presença me traz paz e o seu amor transforma qualquer dia comum
+        em um dia especial.
+        </p>
+
+        <p>
+        Eu te amo de um jeito sincero e profundo, daquele amor que escolhe, cuida e cresce todos os dias.
+        Amo nossos momentos juntos, nossas risadas, nossas conversas e até os desafios,
+        porque é com você que eu quero viver tudo isso.
+        </p>
+
+        <p>
+        Eu sonho com um futuro ao seu lado. Sonho em construir uma vida juntos, dividir conquistas,
+        superar dificuldades de mãos dadas e, um dia, te chamar de esposa.
+        Você é o meu amor, o meu plano e a minha escolha diária.
+        </p>
+
+        <p><strong>Eu te amo, Beatriz. ❤️</strong></p>
+    </div>
+
+    <footer>
+        Feito com ❤️ por César
+    </footer>
+</div>
+
+<script>
+const startDate = new Date("2025-09-19T00:00:00");
+
+function updateCounter() {
+    const now = new Date();
+    let diff = now - startDate;
+
+    const seconds = Math.floor(diff / 1000);
+    const minutes = Math.floor(seconds / 60);
+    const hours = Math.floor(minutes / 60);
+    const days = Math.floor(hours / 24);
+
+    const years = Math.floor(days / 365);
+    const months = Math.floor((days % 365) / 30);
+
+    document.getElementById("years").innerText = years;
+    document.getElementById("months").innerText = months;
+    document.getElementById("days").innerText = days % 30;
+    document.getElementById("hours").innerText = hours % 24;
+    document.getElementById("minutes").innerText = minutes % 60;
+    document.getElementById("seconds").innerText = seconds % 60;
+}
+
+setInterval(updateCounter, 1000);
+updateCounter();
+</script>
+
+</body>
+</html>
